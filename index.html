@@ -13,10 +13,10 @@
 :root{color-scheme:light;--ink:#000;--line:#dcdcdc}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#fff;color:var(--ink)}
-body{font:16px/1.4 Inter,system-ui,-apple-system,sans-serif;}
-main{width:1366px;margin:0 auto}
+body{font:16px/1.4 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
+main{container-type:inline-size;width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
 a{color:inherit;text-decoration:none}
-.v{display:none;position:relative;width:1366px;height:768px;overflow:hidden;--u:calc(1366px/2576)}
+.v{display:none;position:relative;width:100%;flex:none;height:calc(100cqw*1448/2576);overflow:hidden;--u:calc(100cqw/2576)}
 .v.on{display:block;animation:in .45s ease both}
 @keyframes in{from{opacity:0}to{opacity:1}}
 .a{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w,auto)*var(--u))}
@@ -40,6 +40,21 @@ ul.b li{position:relative;padding-left:.75em}
 ul.b li::before{content:"•";position:absolute;left:0;font-size:.8em;top:.08em}
 :focus-visible{outline:2px solid #000;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.v.on{animation:none}.lamp{transition:none}}
+.rise{animation:rise 1.6s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{0%{translate:0 calc(1800*var(--u));rotate:-16deg;opacity:0}12%{opacity:1}100%{translate:0 0;rotate:0deg;opacity:1}}
+.slide{animation:slide 1.3s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes slide{from{translate:calc(1000*var(--u)) 0;opacity:0}to{translate:0 0;opacity:1}}
+.drop{animation:drop 1.1s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--d,0s)}
+@keyframes drop{from{translate:0 calc(-600*var(--u));opacity:0}to{translate:0 0;opacity:1}}
+.up{animation:up 1.1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes up{from{translate:0 calc(140*var(--u));opacity:0}to{translate:0 0;opacity:1}}
+.spin{animation:spin 1.3s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes spin{from{rotate:-360deg;scale:0}to{rotate:0deg;scale:1}}
+.lamp{transition:transform .9s cubic-bezier(.2,.8,.2,1),scale .4s ease;cursor:pointer}
+.lamp:hover{scale:1.05}
+.wob{animation:wob .6s ease}
+@keyframes wob{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:5deg}}
+@media(prefers-reduced-motion:reduce){.rise,.slide,.drop,.up,.spin,.wob{animation:none}.lamp{transition:none}}
 </style>
 </head>
 <body>
@@ -50,14 +65,14 @@ ul.b li::before{content:"•";position:absolute;left:0;font-size:.8em;top:.08em}
   <i class="g" style="--x:137"></i><i class="g" style="--x:329"></i>
   <a class="a logo" href="#home" style="--x:145;--y:85" aria-label="ODD FORM home"><img src="img/logo.jpg" alt=""></a>
   <nav><a href="#specs" style="left:calc(345*var(--u))">Specs</a><a href="#about" style="left:calc(566*var(--u))">About</a><a href="#store" style="left:calc(782*var(--u))">Store</a></nav>
-  <img class="a lamp" src="img/tg.jpg" alt="Dark green BLOOM lamp" style="--x:1840;--y:0;--w:630">
-  <img class="a lamp" src="img/tw.jpg" alt="White BLOOM lamp" style="--x:1305;--y:285;--w:640">
-  <img class="a lamp" src="img/tb.jpg" alt="Blue BLOOM lamp" style="--x:1640;--y:765;--w:625">
-  <img class="a lamp" src="img/to.jpg" alt="Orange BLOOM lamp" style="--x:1365;--y:1103;--w:645">
-  <img class="a lamp" src="img/tc.jpg" alt="Terracotta BLOOM lamp" style="--x:2015;--y:1340;--w:510">
-  <h1 class="a big" data-fit="2600" style="--x:-10;--y:583;margin:0">ODD FORM STUDIO</h1>
-  <div class="a t" style="--x:147;--y:930;--f:52;font-weight:700">$125</div>
-  <div class="a t" style="--x:368;--y:933;--w:780;--f:25.5">
+  <img class="a rise lamp" src="img/tg.jpg" alt="Dark green BLOOM lamp" style="--d:0s;--x:1840;--y:0;--w:630">
+  <img class="a rise lamp" src="img/tw.jpg" alt="White BLOOM lamp" style="--d:0.1s;--x:1305;--y:285;--w:640">
+  <img class="a rise lamp" src="img/tb.jpg" alt="Blue BLOOM lamp" style="--d:0.2s;--x:1640;--y:765;--w:625">
+  <img class="a rise lamp" src="img/to.jpg" alt="Orange BLOOM lamp" style="--d:0.3s;--x:1365;--y:1103;--w:645">
+  <img class="a rise lamp" src="img/tc.jpg" alt="Terracotta BLOOM lamp" style="--d:0.4s;--x:2015;--y:1340;--w:510">
+  <h1 class="a up big" data-fit="2600" style="--d:0.55s;--x:-10;--y:583;margin:0">ODD FORM STUDIO</h1>
+  <div class="a up t" style="--d:0.8s;--x:147;--y:930;--f:52;font-weight:700">$125</div>
+  <div class="a up t" style="--d:0.9s;--x:368;--y:933;--w:780;--f:25.5">
     <p>ODD FORM explores unconventional shapes and creative designs.</p>
     <p>We believe furniture is more than functional. It's a way to express individuality and transform spaces.</p>
     <p>**BE DIFFERENT. BE ODD.**</p>
@@ -70,16 +85,16 @@ ul.b li::before{content:"•";position:absolute;left:0;font-size:.8em;top:.08em}
   <i class="g" style="--x:137"></i><i class="g" style="--x:329"></i>
   <a class="a logo" href="#home" style="--x:145;--y:80" aria-label="ODD FORM home"><img src="img/logo.jpg" alt=""></a>
   <nav><a href="#specs" style="left:calc(345*var(--u));top:calc(82*var(--u))">Specs</a><a href="#about" style="left:calc(566*var(--u));top:calc(82*var(--u))">About</a><a href="#store" style="left:calc(780*var(--u));top:calc(82*var(--u))">Store</a></nav>
-  <div class="a t" style="--x:368;--y:398;--w:1290;--f:29.5;--lh:1.3;--gap:1.3em">
+  <div class="a up t" style="--d:0.2s;--x:368;--y:398;--w:1290;--f:29.5;--lh:1.3;--gap:1.3em">
     <p>ODD FORM is a contemporary furniture brand inspired by the relationship between art, design, and everyday life.</p>
     <p>We create distinctive furniture and objects that bring together unexpected forms, unique materials, and thoughtful details. Each piece is carefully designed to balance visual interest with everyday functionality.</p>
     <p>Our collections explore new possibilities in shape, texture, and color, turning ordinary spaces into something more expressive and personal.</p>
     <p>At ODD FORM, we see design as an ongoing process of discovery, where every object has its own character and every space tells a different story.</p>
   </div>
-  <img class="a lamp" src="img/stool.jpg" alt="Red lacquered zigzag stool" style="--x:1750;--y:520;--w:220">
-  <img class="a lamp" src="img/chair.jpg" alt="Olive velvet ribbon lounge chair" style="--x:2090;--y:195;--w:380">
-  <h2 class="a big" data-fit="2160" style="--x:-14;--y:1010;margin:0">ODD FORM</h2>
-  <div class="a" style="--x:2183;--y:885;--w:140;font-size:calc(176*var(--u));font-weight:700;line-height:1" aria-hidden="true">®</div>
+  <img class="a drop lamp" src="img/stool.jpg" alt="Red lacquered zigzag stool" style="--d:0.15s;--x:1750;--y:520;--w:220">
+  <img class="a drop lamp" src="img/chair.jpg" alt="Olive velvet ribbon lounge chair" style="--d:0.3s;--x:2090;--y:195;--w:380">
+  <h2 class="a up big" data-fit="2160" style="--d:0.1s;--x:-14;--y:1010;margin:0">ODD FORM</h2>
+  <div class="a spin" style="--d:0.5s;--x:2183;--y:885;--w:140;font-size:calc(176*var(--u));font-weight:700;line-height:1" aria-hidden="true">®</div>
 </section>
 
 <!-- SPECS -->
@@ -87,8 +102,8 @@ ul.b li::before{content:"•";position:absolute;left:0;font-size:.8em;top:.08em}
   <i class="g" style="--x:137"></i><i class="g" style="--x:329"></i>
   <a class="a logo" href="#home" style="--x:145;--y:92" aria-label="ODD FORM home"><img src="img/logo.jpg" alt=""></a>
   <nav><a href="#specs" style="left:calc(345*var(--u));top:calc(95*var(--u))">Specs</a><a href="#about" style="left:calc(565*var(--u));top:calc(95*var(--u))">About</a><a href="#store" style="left:calc(782*var(--u));top:calc(95*var(--u))">Store</a></nav>
-  <h1 class="a big" style="--x:363;--y:370;font-size:calc(97*var(--u));margin:0;letter-spacing:-.01em">BLOOM</h1>
-  <div class="a t" style="--x:370;--y:500;--w:1020;--f:34;--lh:1.2;--gap:1.15em">
+  <h1 class="a up big" style="--d:0.05s;--x:363;--y:370;font-size:calc(97*var(--u));margin:0;letter-spacing:-.01em">BLOOM</h1>
+  <div class="a up t" style="--d:0.15s;--x:370;--y:500;--w:1020;--f:34;--lh:1.2;--gap:1.15em">
     <p>ODD FORM explores the relationship between light, space, and everyday living.</p>
     <p>We believe lighting is an essential element that shapes the atmosphere of a space and influences the way we experience it. Each piece is designed to bring a thoughtful balance between art and everyday life, creating a more inspiring environment.</p>
     <p>Our goal is to make ordinary moments feel a little more special.</p>
@@ -98,21 +113,21 @@ ul.b li::before{content:"•";position:absolute;left:0;font-size:.8em;top:.08em}
     <li>Sculptural rounded<br>silhouette</li><li>Compact disc-shaped<br>design</li><li>Glossy smooth<br>finish</li>
     <li>Available in<br>five colors</li><li>Minimal and playful<br>aesthetic</li>
   </ul>
-  <img class="a lamp" src="img/fg.jpg" alt="BLOOM in dark green" style="--x:1560;--y:185;--w:450">
-  <img class="a lamp" src="img/fw.jpg" alt="BLOOM in white" style="--x:1860;--y:415;--w:435">
-  <img class="a lamp" src="img/fb.jpg" alt="BLOOM in blue" style="--x:1550;--y:640;--w:445">
-  <img class="a lamp" src="img/fo.jpg" alt="BLOOM in orange" style="--x:1862;--y:890;--w:443">
-  <img class="a lamp" src="img/fc.jpg" alt="BLOOM in terracotta" style="--x:1560;--y:1112;--w:448">
+  <img class="a slide lamp" src="img/fg.jpg" alt="BLOOM in dark green" style="--d:0.1s;--x:1560;--y:185;--w:450">
+  <img class="a slide lamp" src="img/fw.jpg" alt="BLOOM in white" style="--d:0.2s;--x:1860;--y:415;--w:435">
+  <img class="a slide lamp" src="img/fb.jpg" alt="BLOOM in blue" style="--d:0.30000000000000004s;--x:1550;--y:640;--w:445">
+  <img class="a slide lamp" src="img/fo.jpg" alt="BLOOM in orange" style="--d:0.4s;--x:1862;--y:890;--w:443">
+  <img class="a slide lamp" src="img/fc.jpg" alt="BLOOM in terracotta" style="--d:0.5s;--x:1560;--y:1112;--w:448">
 </section>
 
 <!-- STORE / PREORDER -->
 <section class="v" id="store" aria-label="Preorder">
   <i class="g" style="--x:137"></i><i class="g" style="--x:329"></i>
   <a class="a logo" href="#home" style="--x:2400;--y:95" aria-label="ODD FORM home"><img src="img/logo.jpg" alt=""></a>
-  <img class="a" src="img/torusR.jpg" alt="Wireframe of the BLOOM lamp" style="--x:1040;--y:878;--w:1720">
-  <h1 class="a t" style="--x:343;--y:345;--f:60;font-weight:400;margin:0;letter-spacing:-.01em">Preorder now on ODD FORM STUDIO</h1>
+  <img class="a up" src="img/torusR.jpg" alt="Wireframe of the BLOOM lamp" style="--d:0.35s;--x:1040;--y:878;--w:1720">
+  <h1 class="a up t" style="--d:0s;--x:343;--y:345;--f:60;font-weight:400;margin:0;letter-spacing:-.01em">Preorder now on ODD FORM STUDIO</h1>
   <a class="btn" href="#store" style="left:calc(346*var(--u));top:calc(498*var(--u))">Preorder <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-  <div class="a big" data-fit="2640" style="--x:-6;--y:617;line-height:1;margin-top:calc(-55*var(--u))" aria-hidden="true">preorder now</div>
+  <div class="a slide big" data-fit="2640" style="--d:0.15s;--x:-6;--y:617;line-height:1;margin-top:calc(-55*var(--u))" aria-hidden="true">preorder now</div>
 </section>
 
 </main>
@@ -129,13 +144,23 @@ ul.b li::before{content:"•";position:absolute;left:0;font-size:.8em;top:.08em}
   };
   const fit=()=>{
     for(const el of document.querySelectorAll('.v.on [data-fit]')){
-      const u=1366/2576;
       el.style.fontSize='100px';
       const w=el.scrollWidth;
-      if(w) el.style.fontSize=(100*(+el.dataset.fit*u)/w)+'px';
+      if(w) el.style.fontSize=(10000*(+el.dataset.fit)/(2576*w))+'cqw';
     }
   };
   addEventListener('hashchange',show);
+  const home=document.getElementById('home');
+  const lamps=[...home.querySelectorAll('img.rise')];
+  lamps.forEach(l=>l.addEventListener('click',()=>{location.hash='specs'}));
+  if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    home.addEventListener('pointermove',e=>{
+      const r=home.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      lamps.forEach((l,i)=>{const k=(14+i*7)*r.width/1366;l.style.transform=`translate(${-x*k}px,${-y*k}px)`});
+    });
+    home.addEventListener('pointerleave',()=>lamps.forEach(l=>l.style.transform=''));
+  }
+  document.querySelectorAll('#specs img.slide').forEach(l=>l.addEventListener('click',()=>{l.classList.remove('wob');void l.offsetWidth;l.classList.add('wob')}));
   show();
   document.fonts&&document.fonts.ready.then(fit);
 }
